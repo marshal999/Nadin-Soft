@@ -1,6 +1,6 @@
-package ir.challenge.nadin.exception;
+package ir.challenge.nadin.common.exception;
 
-import ir.challenge.nadin.exception.dto.ApiError;
+import ir.challenge.nadin.common.exception.dto.ApiError;
 import ir.challenge.nadin.ticket.exception.TicketNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;

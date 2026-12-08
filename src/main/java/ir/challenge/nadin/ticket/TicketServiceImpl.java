@@ -1,5 +1,6 @@
 package ir.challenge.nadin.ticket;
 
+import ir.challenge.nadin.common.logexecutiontime.LogExecutionTime;
 import ir.challenge.nadin.ticket.dto.CreateRequest;
 import ir.challenge.nadin.ticket.dto.TicketDto;
 import ir.challenge.nadin.ticket.exception.TicketNotFoundException;
@@ -18,6 +19,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     @Transactional
+    @LogExecutionTime
     public TicketDto create(CreateRequest request) {
 
         TicketEntity entity = new TicketEntity(request);
@@ -27,6 +29,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     @Transactional(readOnly = true)
+    @LogExecutionTime
     public List<TicketDto> getAllTickets() {
 
         return repository.findAll()
@@ -37,6 +40,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     @Transactional(readOnly = true)
+    @LogExecutionTime
     public TicketDto getTicketById(UUID id) {
 
         return repository.findById(id)
@@ -46,6 +50,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     @Transactional
+    @LogExecutionTime
     public TicketDto updateTicketStatus(UUID id, TicketStatus status) {
 
         TicketEntity ticket = repository.findById(id)
@@ -56,6 +61,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     @Transactional
+    @LogExecutionTime
     public void deleteTicket(UUID id) {
 
         TicketEntity ticket = repository.findById(id)
