@@ -2,7 +2,7 @@ package ir.challenge.nadin.ticket;
 
 import ir.challenge.nadin.ticket.dto.CreateRequest;
 import ir.challenge.nadin.ticket.dto.TicketDto;
-import ir.challenge.nadin.ticket.exception.TicketNotFound;
+import ir.challenge.nadin.ticket.exception.TicketNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +41,7 @@ public class TicketServiceImpl implements TicketService {
 
         return repository.findById(id)
                 .map(TicketDto::new)
-                .orElseThrow(() -> new TicketNotFound(String.format("Ticket not found with id: %s", id)));
+                .orElseThrow(() -> new TicketNotFoundException(String.format("Ticket not found with id: %s", id)));
     }
 
     @Override
@@ -49,7 +49,7 @@ public class TicketServiceImpl implements TicketService {
     public TicketDto updateTicketStatus(UUID id, TicketStatus status) {
 
         TicketEntity ticket = repository.findById(id)
-                .orElseThrow(() -> new TicketNotFound(String.format("Ticket not found with id: %s", id)));
+                .orElseThrow(() -> new TicketNotFoundException(String.format("Ticket not found with id: %s", id)));
         ticket.setStatus(status);
         return new TicketDto(ticket);
     }
@@ -59,7 +59,7 @@ public class TicketServiceImpl implements TicketService {
     public void deleteTicket(UUID id) {
 
         TicketEntity ticket = repository.findById(id)
-                .orElseThrow(() -> new TicketNotFound(String.format("Ticket not found with id: %s", id)));
+                .orElseThrow(() -> new TicketNotFoundException(String.format("Ticket not found with id: %s", id)));
         repository.delete(ticket);
     }
 }
