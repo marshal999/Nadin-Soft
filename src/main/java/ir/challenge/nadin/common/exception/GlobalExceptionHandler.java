@@ -41,10 +41,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> handleHttpMessageNotReadable(
-            HttpMessageNotReadableException ex) {
+    public ResponseEntity<ApiError> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
 
-        return ResponseEntity.badRequest()
-                .body(new ApiError("Invalid request body."));
+        return ResponseEntity.badRequest().body(new ApiError("Invalid request body."));
     }
 }
